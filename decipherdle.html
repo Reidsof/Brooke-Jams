@@ -8,7 +8,16 @@
 
         <title>Decipherdle</title>
         <style>
-            body { font-family: 'Antic Slab', serif; text-align: center; touch-action: manipulation; padding-bottom: 190px; }
+            body { 
+                font-family: 'Antic Slab', serif; 
+                text-align: center; 
+                touch-action: manipulation; 
+                padding-bottom: 0; 
+                box-sizing: border-box;
+                background-color: #7858EB;
+                background-image: linear-gradient(180deg, #AE9CF0 0%, #7858EB 100%);
+                background-repeat: no-repeat;
+            }
             #puzzle {
                 display: flex;
                 flex-wrap: wrap;
@@ -21,13 +30,12 @@
             .cell { width: 1.6rem; margin: 0 1px; cursor: pointer; user-select: none; scroll-margin-bottom: 200px; scroll-margin-top: 80px; }
 
             #keyboard {
-                position: fixed;
-                left: 0;
-                right: 0;
+                position: sticky;
                 bottom: 0;
+                margin-top: 1rem;
                 padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
-                background: #f2f2f2;
-                border-top: 2px solid black;
+                /* background: #f2f2f2; */
+                /* border-top: 2px solid black; */
             }
 
             .kb-row { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
@@ -60,7 +68,12 @@
             }
             .cell.hinted .guess { color: rgb(161, 15, 76); }
             .cell.selected { background: rgba(255, 215, 0, 0.35); }
-            .punct { font-size: 1.4rem; align-self: flex-start; }
+
+            .punct { width: 0.9rem; margin: 0 1px; }
+            .punct span { display: block; font-size: 1.5rem; font-weight: bold; color: #111111; }
+            .punct .guess { height: 2rem; border-bottom: none; }
+            .solved .punct .guess { color: #111111}
+            
             .solved .guess { color: green; }
             #timer { font-size: 1.5rem; }
             #copyMessage { white-space: pre-line; }
@@ -84,6 +97,7 @@
     <body>
         <script src="header.js"></script>
         <h1>Decipherdle</h1>
+        <a href="decipherdle-help.html">New to Decipherdle? Check out this guide.</a>
         <div id="puzzle"></div>
 
         <p id="status"></p>
@@ -132,7 +146,7 @@
             'This above all: to thine own self be true, And it must follow, as the night the day, Thou canst not then be false to any man.',
             'There was a man who had an interesting job. He skipped, ran, jumped all day. He rolled through a window, tucking his legs to his chest.',
             'My neighbour started a new business of renting out his goats to clear weeds from overgrown properties. Seeing his success, I based mine off the same model.',
-            'Since my cat learned to push doors open, she often finds herself trapped trapped inside my bedroom, having shut the door herself. As I lie in bed in the dark, I feel her snuggle up against me.',
+            'Since my cat learned to push doors open, she often finds herself trapped inside my bedroom, having shut the door herself. As I lie in bed in the dark, I feel her snuggle up against me.',
             'The person who is most responsible for success in your life is yourself. Good words and good deeds, to love and to learn, that is what it means to live.',
             'When the quick brown fox questioned why the lazy dog just let her jump over him, he said there are too many things in life to worry about other than being jumped over.',
             'I know the moth did not mean to get absorbed by the light the entire night the same way we did not wish to get absorbed by the light box that we hold in our hands.',
@@ -142,7 +156,7 @@
             'He learned the important lesson that a picnic at the beach on a windy day is a bad idea, after a few water-soaked clothes and shattered platters.',
             'The clouds formed beautiful animals in the sky that eventually created a tornado to wreak havoc with overturned cars, broken fire hydrants, and roofless houses.',
             'A purple pig and a green donkey flew a kite in the middle of the day and ended up sunburnt. From then on, they understood the importance of sunblock.',
-            'The two walked down the slot canyon oblivious to the sound of thunder in the distance. To their further disfortune, the sleezy salesman sold them greatly overpriced umbrellas.',
+            'The two walked down the slot canyon oblivious to the sound of thunder in the distance. To their further misfortune, the sleezy salesman sold them greatly overpriced umbrellas.',
             'She was sad to hear that fireflies are facing extinction due to artificial light, habitat loss, and pesticides. So she decided to grab a jar and keep them safe.',
             'She moved forward only because she trusted that the ending she now was going through must be followed by a new beginning.',
             'The penguin slid down the hill on its belly like it was having the best day of its life.',
@@ -158,7 +172,7 @@
             'All the elephants seemed quite tense and uncomfortable when one of them suggested that they discuss the human in the room.',
             'I saw my hand tremble over the red button as I heard the familiar sound of the timer counting down the seconds. It was now or never.',
             'As I opened the door, my legs became paralyzed in fear when I saw her beady, black eyes staring back at me. The thing I saw was not her, it was something else.',
-            'We were told by the government to drive north for safety from the mysterious virus. An ominous voice cracked through the car radio whispering that they are not what they seem.',
+            'We were told by the government to drive north for safety from the mysterious virus. An ominous voice cracked through the car radio, whispering that they are not what they seem.',
             'Boulders lined the side of the road foretelling what could come next. It was unfortunate the driver was too preoccupied fiddling with his car to see it.',
             'The moon left a little note on my window explaining that he would be a little late tonight. I sighed and accepted my fate of staying with his acquaintance for longer.',
             'A polite spider wove a welcome mat across the garden gate and charged the ants one crumb to cross. To thank him for his service, the queen ant gave him a sugar cube.',
@@ -166,7 +180,15 @@
             'Every winter we hang lights on the porch and put a wreath of green branches on the front door, that way the spirits of our loved ones can find their way home.',
             'The stars took turns blinking in Morse code to tell the owls the latest news from the far side of the sky. After some time, we no longer wondered why they all disappeared one day.',
             'no one leaves a rose garden without a little blood on their hands. therefore i will be the stain in your memories and you will taste me like blood in your mouth.',
-            'the dragon perched on top of a hill, ready to set aflame any unworthy traveller visiting to have their wish granted, until one day a traveller with a fireproof cloack approached.'
+            'the dragon perched on top of a hill, ready to set aflame any unworthy traveller visiting to have their wish granted, until one day a traveller with a fireproof cloak approached.',
+            'Yesterday the sun overslept, so the roosters had to light the sky with flashlights until noon. The humans never noticed the difference.',
+            'The old man on the bench feeds the pigeons bread crumbs from a paper bag every afternoon. They eventually surrounded his house until he ran out of bread.',
+            'A boy found an old map, a rusty key and a box of photos in the attic last weekend. His parents refused to explain the bags of cash and list of names that he found up there.',
+            'I spent the entirety of my night looking through hundreds of lines of code to locate the bug crashing my entire system, only to realize that I forgot to put a semicolon somewhere.',
+            'We packed sandwiches, apples, cookies, and cold water for our long bike ride along the river. I was not able to pack raincoats, which led to our picnic baskets flying off our bikes.',
+            'The garden gnomes in the yard hold a secret talent show every full moon, and the tallest one always juggles acorns, and the smallest one tries balancing a penny on its nose.',
+            'The scientists foretold a day when light would be replaced with darkness because the sun imploded. I am one of the last survivors who managed to fly out before Earth froze over.',
+            'The orange dog and blue dog snarled at each other every day. They only teamed up when the squirrel they were chasing ran up the tree.'
         ]
 
         const phraseRand = mulberry32(dayNumber);
@@ -345,9 +367,16 @@
                             `<span class="guess">${guesses[ch] || ''}</span>`;
                         wordElement.appendChild(cell);
                     } else {
-                        const punct = document.createElement('span');
+                        const punct = document.createElement('div');
                         punct.className = 'punct';
-                        punct.textContent = ch;
+
+                        const top = document.createElement('span');
+                        top.textContent = ch;
+
+                        const bottom = document.createElement('span');
+                        bottom.className = 'guess';
+                        bottom.textContent = ch;
+                        punct.append(top, bottom);
                         wordElement.appendChild(punct);
                     }
                 });

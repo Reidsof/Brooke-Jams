@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+        <link href="https://fonts.googleapis.com/css?family=Antic+Slab" rel="stylesheet">
+        <title>Decipherdle Help</title>
+        <style>
+            body { 
+                font-family: 'Antic Slab', serif; 
+                text-align: center; 
+                touch-action: manipulation; 
+                padding-bottom: 0;                 
+                box-sizing: border-box;
+                background-color: #7858EB;
+                background-image: linear-gradient(180deg, #AE9CF0 0%, #7858EB 100%);
+                background-repeat: no-repeat;
+            }
+            .content {
+                max-width: 680px;
+                margin: 0 auto;
+                padding: 0 1.25rem;
+                text-align: left;
+                line-height: 1.6;
+            }
+            .content h2 { margin: 2rem 0 0.5rem; }
+            .content p { margin: 0 0 1rem; }
+            .example { font-size: 1.25rem; letter-spacing: 0.08em; text-align: center; }
+        </style>
+    </head>
+    <body>
+        <script src="header.js"></script>
+        <h1>How to Play Decipherdle</h1>
+        <br>
+        <main class="content">
+            <h2>The Basics</h2>
+            <p>Each letter maps to a different letter. The main idea is to figure out which mappings make sense with each other. 
+                Ideally, you try testing out the shorter words and seeing if those letters makes sense with other words.
+                <br><br>The best ones are the one-letter words, since these can only be one of two things: I or A.
+                <br><br>However, sometimes the cipher is not so forgiving, and you are only left with two- or three-letter words. In which case you try the most common words you can think of:
+                <br>For two-letters: at, of, be, in, it, as, he
+                <br>For three-letters: the, are, out, she 
+            </p>
+            <h2>Example</h2>
+            <p>
+                For example the cipher: 
+            </p>
+            <p class="example">Djr drzzd drsdjrzzd</p>
+            <p>If we fill out the three-letter word at the start with one of the common words: she, it reveals:</p>
+            <p class="example">She se__s se_she__s</p>
+            <p>From then on, we can slowly build our phrase to:</p>
+            <p class="example">She sells seashells</p>
+            <br>
+            <p>When you're ready, head back to today's <a href="decipherdle.html">cipher!</a></p>
+            <br>
+            <h2>FAQ</h2>
+            <ol>
+                <li>There are no special characters in the ciphers, they can only be letters in the English alphabet.</li>
+                <li>There are no names (e.g., Bob, Alice), you can expect the ciphers to contain common nouns/words in English.</li>
+                <li>How do I make the ciphers? I don't use AI, it's either I make it up randomly or I retrieve it from this <a href="https://randomwordgenerator.com/sentence.php">sentence generator</a>, which contains over a thousand human-made sentences. #ethical</li>
+            </ol>
+        </main>
+    </body>

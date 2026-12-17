@@ -3,7 +3,9 @@ style.textContent = `
     body {
         margin: 0;
         font-family: 'Antic Slab', serif;
-        background: #ae9cf0;
+        background-color: #7858EB;
+        background-image: linear-gradient(180deg, #AE9CF0 0%, #8368e4 100%);
+        background-repeat: no-repeat;
     }
     .site-header {
         display:flex;
