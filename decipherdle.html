@@ -99,6 +99,9 @@
                 color: white;
             }
 
+            .btn-rounded:disabled { opacity: 0.5; cursor: not-allowed; }
+            .btn-rounded:disabled:hover { background-color: white; color: black; }
+
             .layout {
                 display: grid;
                 grid-template-columns: minmax(0, 1fr);
@@ -176,6 +179,7 @@
             .leaderboard td { padding: 3px 0; }
             .leaderboard tr.me td { color: #1b1035; background: #34dda2; }
             .leaderboard #submitBox { display: flex; gap: 6px; margin-top: 0.75rem; }
+            .leaderboard #submitBox[hidden] { display: none; }
             .leaderboard #nameInput { flex: 1; min-width: 0; font-family: inherit; text-transform: uppercase; }
             .leaderboard .btn-rounded { padding: 6px 12px; font-size: 14px; }
             .leaderboard p { margin: 0.5rem 0 0; font-size: 0.85rem; }
@@ -203,7 +207,7 @@
             .footer p { margin: 0; }
 
             @media (max-width: 860px) {
-                .site-footer { margin-left: 1rem; margin-right: 1rem; }
+                .footer { margin-left: 1rem; margin-right: 1rem; }
             }
         </style>
     </head>
@@ -244,8 +248,7 @@
                 <p>
                     <a href="decipherdle-help.html" class="btn-rounded">Check out this guide.</a>
                 </p>
-            </aside>
-            </div>            
+            </aside>      
         </div>
 
         <footer class="footer">
@@ -702,14 +705,22 @@
             submitMessage.textContent = myEntry.rank ? `You placed #${myEntry.rank} today!` : 'Not in the top 10, try again tomorrow!';
         }
 
+        let submitting = false;
+
         async function submitScore() {
+            if (submitting || myEntry !== null || !solved) return;
+
             const name = nameInput.value.trim();
-            if(!name) { submitMessage.textContent = 'Please enter your name.'; return; }
-            
+            if (!name) { submitMessage.textContent = 'Please enter your name';  return; }
+
+            submitting = true;
             submitBtn.disabled = true;
-            try { 
+            nameInput.disabled = true;
+            submitMessage.textContent = 'Submitting';
+
+            try {
                 const res = await fetch('/api/leaderboard', {
-                    method: 'POST',
+                    method: POST,
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ day: dayNumber, name, seconds: Math.floor(elapsed / 1000), hints })
                 });
@@ -724,8 +735,36 @@
             } catch { 
                 submitMessage.textContent = 'Could not submit. Try again in a bit';
                 submitBtn.disabled = false;
+                nameInput.disabled = false;
+            } finally {
+                submitting = false;
             }
         }
+
+        // async function submitScore() {
+        //     const name = nameInput.value.trim();
+        //     if(!name) { submitMessage.textContent = 'Please enter your name.'; return; }
+            
+        //     submitBtn.disabled = true;
+        //     try { 
+        //         const res = await fetch('/api/leaderboard', {
+        //             method: 'POST',
+        //             headers: { 'Content-Type': 'application/json' },
+        //             body: JSON.stringify({ day: dayNumber, name, seconds: Math.floor(elapsed / 1000), hints })
+        //         });
+        //         const data = await res.json();
+        //         if (!res.ok) throw new Error(data.error || 'failed');
+
+        //         myEntry = { name: name.toUpperCase(), seconds: Math.floor(elapsed / 1000), hints, rank: data.rank };
+        //         try { localStorage.setItem(LB_KEY, JSON.stringify(myEntry)); } catch {}
+        //         submitBox.hidden = true; 
+        //         renderBoard(data.entries);
+        //         showMyResult();
+        //     } catch { 
+        //         submitMessage.textContent = 'Could not submit. Try again in a bit';
+        //         submitBtn.disabled = false;
+        //     }
+        // }
 
         submitBtn.onclick = submitScore;
         nameInput.addEventListener('keydown', e => { if (e.key === 'Enter') submitScore(); });
