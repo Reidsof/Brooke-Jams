@@ -13,7 +13,7 @@ style.textContent = `
         height: 56px;
         padding: 0 1rem;
         border-bottom: 2px solid black;
-        background: white;
+        background: #1b1035;
     }
     .home-btn { display: inline-flex; border-radius: 6px;}
     .home-btn img { height: 36px; width: auto; display: block; }
