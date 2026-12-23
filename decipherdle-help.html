@@ -11,12 +11,16 @@
                 font-family: 'Antic Slab', serif; 
                 text-align: center; 
                 touch-action: manipulation; 
-                padding-bottom: 0;                 
+                margin: 0;
+                padding-bottom: 3rem;                 
                 box-sizing: border-box;
                 background-color: #7858EB;
                 background-image: linear-gradient(180deg, #AE9CF0 0%, #7858EB 100%);
                 background-repeat: no-repeat;
             }
+
+            h1 { margin: 1.5rem 1rem 1.25rem; }
+            
             .content {
                 max-width: 680px;
                 margin: 0 auto;
@@ -24,41 +28,124 @@
                 text-align: left;
                 line-height: 1.6;
             }
-            .content h2 { margin: 2rem 0 0.5rem; }
-            .content p { margin: 0 0 1rem; }
-            .example { font-size: 1.25rem; letter-spacing: 0.08em; text-align: center; }
+            
+            .card { 
+                background: #e8d7f7;
+                border-radius: 12px; 
+                padding: 1.25rem 1.5rem;
+                margin: 0 0 1.5rem;
+            }
+
+            .card p { margin: 0 0 1rem; }
+            .card > :last-child { margin-bottom: 0; }
+            .card ul, .card ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+            .card li { margin-bottom: 0.5rem; }
+            .card a:not(.btn-rounded) { color: #3b1d8f; }
+
+            .section-title { 
+                margin: 0 0 1rem;
+                padding: 0.5rem 1.5rem;
+                background: #1b7354;
+                color: white;
+                border-radius: 999px;
+                text-align: center;
+                font-size: 1.4rem;
+            }
+
+            .example { 
+                margin: 0 0 1rem;
+                padding: 0.6rem 1rem;
+                background: #1b1035;
+                border-radius: 8px;
+                font-size: 1.25rem;
+                color: #34dda2;
+                letter-spacing: 0.08em;
+                text-align: center;
+            }
+
+            .btn-area { margin-top: 1rem; text-align: center; }
+
+            .btn-rounded {
+                padding: 12px 28px;
+                background-color: rgb(255, 255, 255);
+                color: black;
+                border: 2px solid black;
+                font-size: 16px;
+                font-family: 'Antic Slab';
+                border-radius: 999px;
+            }
+
+            .btn-rounded:hover {
+                background-color:  rgb(34, 34, 34);
+                color: white;
+            }
+
+            a.btn-rounded {
+                display: inline-block;
+                box-sizing: border-box;
+                max-width: 100%;
+                text-align: center;
+                text-decoration: none;
+                background-color: #34dda2;
+                font-weight: bold;
+            }
+
+            a.btn-rounded:hover { background-color: #1b7354; color: white; }
+
+            .header {
+                padding: 50px 15px;
+                background-color: #1b7354;
+                color: white;
+                border-radius: 999px;
+                box-sizing: border-box;
+                max-width: 100%;
+                height: 80px;
+            }
+
         </style>
     </head>
     <body>
         <script src="header.js"></script>
         <h1>How to Play Decipherdle</h1>
-        <br>
         <main class="content">
-            <h2>The Basics</h2>
-            <p>Each letter maps to a different letter. The main idea is to figure out which mappings make sense with each other. 
-                Ideally, you try testing out the shorter words and seeing if those letters makes sense with other words.
-                <br><br>The best ones are the one-letter words, since these can only be one of two things: I or A.
-                <br><br>However, sometimes the cipher is not so forgiving, and you are only left with two- or three-letter words. In which case you try the most common words you can think of:
-                <br>For two-letters: at, of, be, in, it, as, he
-                <br>For three-letters: the, are, out, she 
-            </p>
-            <h2>Example</h2>
-            <p>
-                For example the cipher: 
-            </p>
-            <p class="example">Djr drzzd drsdjrzzd</p>
-            <p>If we fill out the three-letter word at the start with one of the common words: she, it reveals:</p>
-            <p class="example">She se__s se_she__s</p>
-            <p>From then on, we can slowly build our phrase to:</p>
-            <p class="example">She sells seashells</p>
-            <br>
-            <p>When you're ready, head back to today's <a href="decipherdle.html">cipher!</a></p>
-            <br>
-            <h2>FAQ</h2>
-            <ol>
-                <li>There are no special characters in the ciphers, they can only be letters in the English alphabet.</li>
-                <li>There are no names (e.g., Bob, Alice), you can expect the ciphers to contain common nouns/words in English.</li>
-                <li>How do I make the ciphers? I don't use AI, it's either I make it up randomly or I retrieve it from this <a href="https://randomwordgenerator.com/sentence.php">sentence generator</a>, which contains over a thousand human-made sentences. #ethical</li>
-            </ol>
+
+            <section class="card">
+                <h2>The Basics</h2>
+    
+                <p>Each letter maps to a different letter. The main idea is to figure out which mappings make sense with each other.</p>
+                <p>Ideally, you try testing out the shorter words and seeing if those letters makes sense with other words.</p>    
+                <p>The best ones are the one-letter words, since these can only be one of two things: I or A.</p>
+                <p>However, sometimes the cipher is not so forgiving, and you are only left with two- or three-letter words. In which case you try the most common words you can think of:</p>
+                <ul>
+                    <li>For two-letters: at, of, be, in, it, as, he</li>
+                    <li>For three-letters: the, are, out, she</li>
+                </ul>
+            </section>
+            <section class="card">
+                <h2>Example</h2>
+                <p>
+                    For example the cipher: 
+                </p>
+                <p class="example">Djr drzzd drsdjrzzd</p>
+                <p>If we fill out the three-letter word at the start with one of the common words: she, it reveals:</p>
+                <p class="example">She se__s se_she__s</p>
+                <p>From then on, we can slowly build our phrase to:</p>
+                <p class="example">She sells seashells</p>
+                <br>
+                <p>When you're ready, head back to today's cipher!</p>
+                <div class="btn-area">
+                    <a href="decipherdle.html" class="btn-rounded">BACK TO GAME</a>
+                </div>
+            </section>
+            
+            <section class="card">
+                <h2>FAQ</h2>
+                <ol>
+                    <li>There are no special characters in the ciphers, they can only be letters in the English alphabet.</li>
+                    <li>There are no names (e.g., Bob, Alice), you can expect the ciphers to contain common nouns/words in English.</li>
+                    <li>How do I make the ciphers? I don't use AI, it's either I make it up randomly or I retrieve it from this <a href="https://randomwordgenerator.com/sentence.php">sentence generator</a>, which contains over a thousand human-made sentences. #ethical</li>
+                </ol>
+            </section>
         </main>
     </body>
+</html>
