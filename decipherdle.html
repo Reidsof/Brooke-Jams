@@ -354,7 +354,8 @@
             'When I was little, I misbehaved and disregarded my parents instructions to not ride my bike at night, which ended up with me scraping my knee and leaving a permanent scar.',
             'The tall scarecrow quit his job working in the big cornfield and opened a small bakery for crows who prefer freshly baked muffins.',
             'I brush past the tufts of grass in the meadows near our village. I whistle a tune every day and hear the familiar response of singing birds.',
-            'He played the game as if his life depended on it, and the truth was that it did. He and the others knew, only one person would be making it out of there alive.'
+            'He played the game as if his life depended on it, and the truth was that it did. He and the others knew, only one person would be making it out of there alive.',
+            'You slowly walk toward the voices as they say your name. They lead you through a windowless door, and as soon as you enter, you feel hands crawl all over your back.'
         ]
 
         const phraseRand = mulberry32(dayNumber);
@@ -720,7 +721,7 @@
 
             try {
                 const res = await fetch('/api/leaderboard', {
-                    method: POST,
+                    method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ day: dayNumber, name, seconds: Math.floor(elapsed / 1000), hints })
                 });
