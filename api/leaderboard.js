@@ -25,7 +25,7 @@ function cleanName(raw) {
 }
 
 async function topEntries(day) {
-    const flat = await redis.zrange(keyFor(day), 0, TOP - 1);
+    const members = await redis.zrange(keyFor(day), 0, TOP - 1);
     // const entries = [];
     // for (let i = 0; i < flat.length; i += 2) {
     //     const member = String(flat[i]);
