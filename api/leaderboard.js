@@ -3,7 +3,12 @@ const redis = Redis.fromEnv();
 
 const START = Date.UTC(2026, 10, 3);
 const TOP = 10;
-const keyFor = day => `decipherdle:lb:${day}`;
+const keyFor = day => `decipherdle:lb2:${day}`;
+const HINT_PENALTY = 10;
+
+function rankScore(seconds, hints) {
+    return (seconds + hints * HINT_PENALTY) * 100 + hints;
+}
 
 function serverDay() {
     const now = new Date();
@@ -20,19 +25,29 @@ function cleanName(raw) {
 }
 
 async function topEntries(day) {
-    const flat = await redis.zrange(keyFor(day), 0, TOP - 1, { withScores: true });
-    const entries = [];
-    for (let i = 0; i < flat.length; i += 2) {
-        const member = String(flat[i]);
-        const score = Number(flat[i + 1]);
-        entries.push({
-            rank: entries.length + 1, // zeroindex 
-            name: member.split(':').slice(2).join(':'), // delimted 
-            seconds: Math.floor(score / 1000),
-            hints: score % 1000
-        });
-    }
-    return entries;
+    const flat = await redis.zrange(keyFor(day), 0, TOP - 1);
+    // const entries = [];
+    // for (let i = 0; i < flat.length; i += 2) {
+    //     const member = String(flat[i]);
+    //     const score = Number(flat[i + 1]);
+    //     entries.push({
+    //         rank: entries.length + 1, // zeroindex 
+    //         name: member.split(':').slice(2).join(':'), // delimted 
+    //         seconds: Math.floor(score / 1000),
+    //         hints: score % 1000
+    //     });
+    // }
+    // return entries;
+
+    return members.map((m,i) => {
+        const [, , seconds, hint, ...nameParts] = String(m).split(':');
+        return {
+            rank: i + 1,
+            name: nameParts.join(':'),
+            seconds: Number(seconds),
+            hints: Number(hints)
+        };
+    });
 }
 
 module.exports = async (req, res) => {
@@ -68,9 +83,9 @@ module.exports = async (req, res) => {
         const key = keyFor(day);
 
         // ranks earlier submissions over later ones in case theres a tie 
-        const member = `${String(Date.now()).padStart(13, '0')}:${Math.random().toString(36).slice(2, 6)}:${name}`;
+        const member = `${String(Date.now()).padStart(13, '0')}:${Math.random().toString(36).slice(2, 6)}:${seconds}:${hints}:${name}`;
         
-        await redis.zadd(key, { score: seconds * 1000 + (hints * 10000), member });
+        await redis.zadd(key, { score: rankScore(seconds, hints), member });
         await redis.zremrangebyrank(key, TOP, -1);
         await redis.expire(key, 60 * 60 * 24 * 90);
         const rank = await redis.zrank(key, member);

@@ -184,6 +184,7 @@
             .leaderboard #nameInput { flex: 1; min-width: 0; font-family: inherit; text-transform: uppercase; }
             .leaderboard .btn-rounded { padding: 6px 12px; font-size: 14px; }
             .leaderboard p { margin: 0.5rem 0 0; font-size: 0.85rem; }
+            .leaderboard .note { font-size: 0.75rem; opacity: 0.8; }
             
             .side-stack .side { max-width: none; }
 
@@ -222,6 +223,7 @@
                     <thead><tr><th>#</th><th>Name</th><th>Time</th><th>Hints</th></tr></thead>
                     <tbody id="boardBody"></tbody>
                 </table>
+                <p class="note">Note: each hint adds a 10 second equivalent penalty to your time.</p>
                 <p id="boardMessage"></p>
 
                 <div id="submitBox" hidden>
