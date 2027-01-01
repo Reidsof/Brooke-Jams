@@ -27,7 +27,7 @@ function cleanName(raw) {
 async function topEntries(day) {
     const members = await redis.zrange(keyFor(day), 0, TOP - 1);
     return members.map((m,i) => {
-        const [, , seconds, hint, ...nameParts] = String(m).split(':');
+        const [, , seconds, hints, ...nameParts] = String(m).split(':');
         return {
             rank: i + 1,
             name: nameParts.join(':'),
