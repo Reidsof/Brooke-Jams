@@ -3,7 +3,7 @@ const redis = Redis.fromEnv();
 
 const START = Date.UTC(2026, 10, 3);
 const TOP = 10;
-const keyFor = day => `decipherdle:lb:${day}`;
+const keyFor = day => `decipherdle:lb2:${day}`;
 const HINT_PENALTY = 10;
 
 function rankScore(seconds, hints) {
