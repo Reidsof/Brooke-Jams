@@ -70,7 +70,7 @@ module.exports = async (req, res) => {
         // ranks earlier submissions over later ones in case theres a tie 
         const member = `${String(Date.now()).padStart(13, '0')}:${Math.random().toString(36).slice(2, 6)}:${name}`;
         
-        await redis.zadd(key, { score: seconds * 1000 + hints, member });
+        await redis.zadd(key, { score: seconds * 1000 + (hints * 100), member });
         await redis.zremrangebyrank(key, TOP, -1);
         await redis.expire(key, 60 * 60 * 24 * 90);
         const rank = await redis.zrank(key, member);
